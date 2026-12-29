@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Administrador · H&amp;G</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 system-ui,sans-serif;color:#12395f;background:#eef6fb}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit}
+button{border:1px solid #9cc4e0;background:#fff;color:#0a3a6b;border-radius:8px;padding:7px 12px;cursor:pointer}
+button.p{background:#0b5cab;color:#fff;border-color:#0b5cab}
+button:disabled{opacity:.5;cursor:default}
+input,textarea{width:100%;border:1px solid #b9d3e6;border-radius:8px;padding:8px;background:#fff;color:inherit}
+input[type=color]{height:38px;padding:2px}
+label{display:block;margin:0 0 12px;font-weight:600}
+label>*{margin-top:4px;font-weight:400}
+#login{max-width:340px;margin:18vh auto;background:#fff;padding:26px;border-radius:14px;box-shadow:0 8px 30px #0a3a6b22}
+#app{display:grid;grid-template:auto 1fr/1fr 340px;height:100vh;height:100dvh}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 12px;background:#fff;border-bottom:1px solid #cfe2ef}
+header b{margin-right:auto}
+#view{width:100%;height:100%;border:0;background:#fff;min-height:0}
+#view.phone{width:390px;max-width:100%;justify-self:center}
+aside{overflow:auto;padding:14px;background:#f7fbfe;border-left:1px solid #cfe2ef;min-height:0}
+.row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+#status{width:100%;font-size:13px;min-height:1em}
+@media(max-width:800px){#app{grid-template:auto 1fr 45%/1fr}aside{border-left:0;border-top:2px solid #0b5cab}}
+</style>
+</head>
+<body>
+<form id="login">
+  <h2>Administrador H&amp;G</h2>
+  <label>Contraseña<input id="pass" type="password" autocomplete="current-password" required></label>
+  <button class="p">Entrar</button>
+  <p id="loginError" role="alert"></p>
+</form>
+<div id="app" hidden>
+  <header>
+    <b>Editor de la página</b>
+    <button id="settings">Ajustes generales</button>
+    <button id="undo" disabled>Deshacer</button>
+    <button id="phone">Vista celular</button>
+    <a href="/" target="_blank"><button type="button">Ver sitio</button></a>
+    <button id="reset">Restaurar original</button>
+    <button id="save" class="p">Publicar cambios</button>
+    <button id="logout">Salir</button>
+    <span id="status" role="status"></span>
+  </header>
+  <iframe id="view" sandbox="allow-same-origin" title="Vista previa"></iframe>
+  <aside id="panel"></aside>
+</div>
+<script type="module" src="/admin/admin.js"></script>
+</body>
+</html>
