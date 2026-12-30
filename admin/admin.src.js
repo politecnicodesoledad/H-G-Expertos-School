@@ -93,6 +93,25 @@ function change(fn) {
   render();
 }
 
+/* ---------- fondo de la sección de descuento ---------- */
+function backgroundFields() {
+  const remove = button('Quitar imagen de fondo', () => {
+    change(() => {
+      const s = model.querySelector('.offer');
+      s.classList.remove('con-fondo');
+      s.style.backgroundImage = '';
+    });
+  });
+  return el('div', {},
+    uploader('Imagen de fondo del descuento (horizontal)', 'image/jpeg,image/png,image/webp', (url) => {
+      const s = model.querySelector('.offer');
+      s.classList.add('con-fondo');
+      s.style.backgroundImage = `linear-gradient(115deg,rgba(194,58,140,.72),rgba(242,140,40,.55)),url("${url}")`;
+    }),
+    el('div', { className: 'row' }, remove),
+  );
+}
+
 /* ---------- panel ---------- */
 function el(tag, props = {}, ...children) {
   const node = Object.assign(document.createElement(tag), props);
@@ -175,6 +194,7 @@ function select(node) {
     button('Eliminar', () => { if (confirm('¿Eliminar este elemento?')) { change(() => node.remove()); select(null); } }),
   );
   panel.append(actions);
+  if (node.closest('.offer')) panel.append(backgroundFields());
 
   // Fotos y videos dentro del bloque
   const media = node.matches('img,video') ? [node] : [...node.querySelectorAll('img,video')].slice(0, 12);
@@ -245,6 +265,8 @@ function settings() {
     uploader('Ícono de la pestaña', 'image/png', (url) => model.querySelector('link[rel="icon"]')?.setAttribute('href', url)),
     field('ID de Google Ads (AW-123456789)', model.querySelector('#hg-gtag')?.dataset.id, setAds),
   );
+
+  if (model.querySelector('.offer')) panel.append(backgroundFields());
 
   // Colores
   const style = [...model.querySelectorAll('style')].find((s) => /--cyan:/.test(s.textContent));

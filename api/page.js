@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { readPage } from '../lib/store.js';
+import { conEstilos } from '../lib/estilos.js';
 
 export default async function handler(req, res) {
   let html = null;
@@ -14,5 +15,5 @@ export default async function handler(req, res) {
   if (!html) html = fs.readFileSync(path.join(process.cwd(), 'base.html'), 'utf8');
   res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.setHeader('Cache-Control', cache);
-  res.status(200).send(html);
+  res.status(200).send(conEstilos(html));
 }
